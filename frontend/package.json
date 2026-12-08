@@ -1,0 +1,6 @@
+{
+  "name": "kairez-royal-wedding", "version": "0.5.1", "private": true, "type": "module",
+  "scripts": {"dev":"vite --host 0.0.0.0", "build":"vite build", "preview":"vite preview --host 0.0.0.0", "check":"node scripts/check-frontend.mjs"},
+  "dependencies": {"react":"18.3.1","react-dom":"18.3.1"},
+  "devDependencies":{"vite":"^6.0.0"}
+}

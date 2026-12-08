@@ -1,0 +1,7 @@
+services:
+  kairez:
+    build:
+      dockerfile: backend/Dockerfile
+    volumes: ["kairez-rehearsal:/data"]
+volumes:
+  kairez-rehearsal:

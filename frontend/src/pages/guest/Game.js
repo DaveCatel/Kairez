@@ -1,0 +1,7 @@
+import { h, el, div, card, field, input, form, submitButton, link } from '../../components/ui.js';
+import { Question } from '../../components/Question.js';
+import { api } from '../../services/api.js';
+import { LivePage } from './LivePage.js';
+export class Game extends LivePage {
+    render() { const s = this.state.data, b = this.props.b, kind = this.props.path === '/vote' ? 'poll' : 'quiz', q = s?.question?.kind === kind ? s.question : null; return this.wrap(div('eyebrow', kind === 'quiz' ? 'Royal Arena' : 'Two Hearts, One Mind'), !s ? el('p', null, 'Connecting…') : !s.team ? card(el('h2', null, 'Represent your table'), el('p', { className: 'muted' }, 'Ask your table captain for the private table code. One phone per table.'), form(this.handler(async (f) => { await api('/api/table/join', 'POST', { code: f.get('code') }); await this.reload(); }), field('Table code', input('code', { required: true, maxLength: 64, autoComplete: 'off' })), submitButton('Join table', {disabled:!this.fresh()}))) : el('div', null, div('row between', el('span', { className: 'status' }, s.team.label), link('/leaderboard', 'Leaderboard')), card(h(Question, { q, b, answer: s.answer, offset: this.state.offset, busy: this.state.busy || !this.fresh(), onAnswer: i => this.run(async () => { if(!this.fresh()) throw Error('Connection stale. Reconnect before submitting.'); await api('/api/answer', 'POST', { question_id: q.id, choice: i }); await this.reload(); this.props.notify('Answer recorded'); }) })))); }
+}

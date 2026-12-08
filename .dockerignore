@@ -1,0 +1,13 @@
+**/data
+**/rehearsal-data
+**/live-data
+**/backups
+**/.env
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/dist
+**/PRIVATE-*.csv
+.git
+docs

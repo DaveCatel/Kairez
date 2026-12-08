@@ -1,0 +1,7 @@
+import { el, card, field, input, form, submitButton, button, image, Page } from '../../components/ui.js';
+import { api } from '../../services/api.js';
+export class Judging extends Page {
+    componentDidMount() { super.componentDidMount(); this.reload(); }
+    reload() { return this.load('/api/admin/judging'); }
+    render() { const d = this.state.data || []; return this.wrap(el('h1', null, 'Royal Portrait Judging'), el('p', null, 'Score each criterion from 0 to 10. Creativity 35%, relevance 30%, participation 20%, quality 15%. Three designated judge accounts are required. Administrators have read-only access.'), button('Refresh entries', this.action(() => this.reload()), { className: 'secondary' }), d.length ? d.map(p => el('article', { key: p.id, className: 'card' }, image(`/api/photos/${p.id}/image`), el('h3', null, `${p.label} · ${p.category}`), el('p',{className:p.creativity==null?'muted':'success'},p.creativity==null?'Awaiting your score':'Your score is saved'), form(this.handler(async (f) => { await api(`/api/admin/photos/${p.id}/score`, 'POST', Object.fromEntries([...f].map(([k, v]) => [k, Number(v)]))); await this.reload();this.props.notify('Score saved'); }), ['creativity', 'relevance', 'participation', 'quality'].map(k => field(k, input(k, { type: 'number', required: true, min: 0, max: 10, defaultValue: p[k]??'' }))), submitButton('Save score',{disabled:this.props.role==='admin'})))) : el('p', null, 'No approved entries.')); }
+}

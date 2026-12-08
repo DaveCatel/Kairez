@@ -1,0 +1,12 @@
+data/
+rehearsal-data/
+live-data/
+backups/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+PRIVATE-*.csv
+node_modules/
+frontend/dist/
