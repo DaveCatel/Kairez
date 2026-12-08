@@ -1,4 +1,4 @@
-# KAIREZ — The Royal Wedding Experience
+# KAREZ — The Royal Wedding Experience
 
 **Product requirements, technical specification and implementation handoff**  
 **Version:** 1.0 — Proposed MVP baseline  
@@ -12,7 +12,7 @@
 
 ## 1. Project overview
 
-KAIREZ is the combination of **KAI**ros and Pha**REZ**. It is a mobile-first, interactive wedding entertainment platform designed to transform the royal reception into a participatory experience for approximately 500–1,000 guests.
+KAREZ is the combination of **KAI**ros and Pha**REZ**. It is a mobile-first, interactive wedding entertainment platform designed to transform the royal reception into a participatory experience for approximately 500–1,000 guests.
 
 Guests access the experience through a shared QR code, participate in games, send blessings, submit photographs and contribute to a collective wedding portrait. The Technology Department controls the live experience from a centralized operator dashboard, with a dedicated presentation interface for the venue's LED screen.
 
@@ -44,7 +44,7 @@ The platform is a companion to the digital invitation, not a replacement for it.
 | Budget | Not yet confirmed; prioritize existing equipment and software |
 | Delivery approach | Hybrid: custom application plus existing multimedia tools and offline backups |
 
-**Branding and event reference:** [Kairos & Pharez — A Royal Wedding](https://kairos-pharez.pages.dev/). The personalized invitation provided by the project owner was reviewed on 7 December 2026. Its individual invitation query token is intentionally omitted from this team handoff. Do not embed or reuse personalized invitation links, guest passes or private invitation data in the public KAIREZ application.
+**Branding and event reference:** [Kairos & Pharez — A Royal Wedding](https://kairos-pharez.pages.dev/). The personalized invitation provided by the project owner was reviewed on 7 December 2026. Its individual invitation query token is intentionally omitted from this team handoff. Do not embed or reuse personalized invitation links, guest passes or private invitation data in the public KAREZ application.
 
 ---
 
@@ -52,14 +52,14 @@ The platform is a companion to the digital invitation, not a replacement for it.
 
 ### 2.1 Theme
 
-- **Product name:** KAIREZ
-- **Full title:** KAIREZ — The Royal Wedding Experience
+- **Product name:** KAREZ
+- **Full title:** KAREZ — The Royal Wedding Experience
 - **Wedding theme (from invitation):** Opportune Breakforth Time
 - **Invitation's closing motto:** “Two Hearts. One Covenant. One Throne. One Legacy.”
 - **Proposed platform tagline:** A Royal Celebration. A Shared Legacy.
 - **Guest-facing call to action:** Celebrate · Participate · Remember
 
-The invitation presents Kairos as opportune time and Pharez as breakforth, using royal chambers, covenant, honour, dignity and legacy as recurring concepts. KAIREZ should extend that experience into the reception using restrained, elegant royal styling. It should feel like a continuation of the wedding invitation rather than a generic arcade or event application.
+The invitation presents Kairos as opportune time and Pharez as breakforth, using royal chambers, covenant, honour, dignity and legacy as recurring concepts. KAREZ should extend that experience into the reception using restrained, elegant royal styling. It should feel like a continuation of the wedding invitation rather than a generic arcade or event application.
 
 ### 2.2 Proposed visual direction
 
@@ -83,7 +83,7 @@ Typography: an elegant serif for titles (e.g. Cinzel or Cormorant Garamond), and
 Design requirements:
 
 - Use royal-inspired typography, restrained gold detailing, ivory, dark surfaces and approved portrait photography.
-- Create a KAIREZ wordmark; use the approved couple monogram or crest only if supplied and authorized.
+- Create a KAREZ wordmark; use the approved couple monogram or crest only if supplied and authorized.
 - Avoid excessive glitter, tiny text, distracting transitions, heavy background video and cartoonish game graphics.
 - Design mobile-first; support 360 px width, large tap targets, clear loading/error states and slow connections.
 - Default display canvas is 16:9; verify actual LED controller resolution and safe area. Use large readable text (e.g. 64 px headlines at 1080p), high contrast and no essential details at the edges.
@@ -92,7 +92,7 @@ Design requirements:
 
 ### 2.3 Branded activity names
 
-| Selected activity | KAIREZ presentation name |
+| Selected activity | KAREZ presentation name |
 |---|---|
 | Wedding Arena | The Royal Arena |
 | Compatibility Challenge | Two Hearts, One Mind |
@@ -157,7 +157,7 @@ All seven activities are in scope. Priorities refer to implementation complexity
 
 ### 4.1 Guest access model
 
-A shared **KAIREZ experience QR code** points to the guest portal. This is separate from the invitation's personal Royal Pass QR code. Clearly label them differently. Staff may assist guests who do not own smartphones.
+A shared **KAREZ experience QR code** points to the guest portal. This is separate from the invitation's personal Royal Pass QR code. Clearly label them differently. Staff may assist guests who do not own smartphones.
 
 Guest portal creates an opaque server-issued session token, with optional display name. No compulsory phone number or email. Table captains enter a unique table code (not just a guessable table number) printed or distributed by protocol. Only one active captain lease per table; operator can revoke/reassign on request. Reconnecting on the same device restores the active session. The server must enforce captain permissions; hiding controls in the UI is insufficient.
 
@@ -231,7 +231,7 @@ Produce a 5–7 minute cinematic tribute using existing video tools (CapCut, DaV
 
 | Segment | Approximate time | Content |
 |---|---|---|
-| Opening | 0:00–0:30 | KAIREZ titles; wedding theme |
+| Opening | 0:00–0:30 | KAREZ titles; wedding theme |
 | Individual journeys | 0:30–1:15 | Approved early photographs and milestones |
 | Two paths converge | 1:15–2:30 | Verified story of how they met |
 | Faith and love | 2:30–3:30 | Approved shared milestones |
@@ -520,7 +520,7 @@ Example storage estimate: 400 photos × 0.75 MB = 300 MB of compressed submissio
 
 Main host, backup laptop, LED-connected computer, control laptop, moderator devices, MikroTik router, gigabit switch, suitable dual-band APs, Ethernet cabling, power backup and offline media copies. Initial AP planning estimate 3–5 only; survey venue, hardware, interference, coverage and actual client capacity before choosing count/channel plan. Wired connections for host, control and display. Segment guest access from staff/network management; permit guests only to required application ports, DNS and internet if provided. Verify DHCP capacity, routing, DNS, reconnect behavior and Android/iPhone behavior on local-only Wi-Fi. Avoid a captive portal dependency unless already tested.
 
-Provide printed instructions with Wi-Fi name, KAIREZ URL/QR and table captain access code. Test URL from seating areas, not only near access points. If cloud hosting is chosen, test from actual guest carriers and venue Wi-Fi. Keep an offline control/playback laptop independent of the main server.
+Provide printed instructions with Wi-Fi name, KAREZ URL/QR and table captain access code. Test URL from seating areas, not only near access points. If cloud hosting is chosen, test from actual guest carriers and venue Wi-Fi. Keep an offline control/playback laptop independent of the main server.
 
 ### 10.3 Operational deployment
 
@@ -576,7 +576,7 @@ Entertainment must never interrupt solemnization, prayers, speeches or other sch
 | Second game slot | Arena part II and leaderboard | 12–15 min |
 | Awards | Photo winners and final draw | ~5 min |
 | Signature finale | One Love, Many Faces mosaic reveal | 2–3 min |
-| Closing | KAIREZ thank-you screen | Export and secure data after event |
+| Closing | KAREZ thank-you screen | Export and secure data after event |
 
 Approximately 50–65 minutes of active entertainment, spread across the reception; timing must fit official programme. Close photo entries with enough time for moderation, judging, final mosaic generation and review before awards. Each operator has cue sheet, next-screen preview and direct offline standby option.
 
@@ -586,7 +586,7 @@ Approximately 50–65 minutes of active entertainment, spread across the recepti
 
 Before release, record test environment, result, measured latency, defects and responsible owner. Use synthetic photos/messages for testing unless real content is approved. A failed critical test triggers a fallback or scope reduction, not a waived security requirement.
 
-- [ ] Guest QR opens correct KAIREZ portal on Android and iPhone; no personal Royal Pass needed.
+- [ ] Guest QR opens correct KAREZ portal on Android and iPhone; no personal Royal Pass needed.
 - [ ] Valid table code claims captain session; invalid/reused lease denied; operator can reassign.
 - [ ] Staff login, role checks and unauthorized API/asset access tests pass.
 - [ ] 100 concurrent table answers for one question: exactly one accepted per table, duplicate retries safe, late answers rejected, correct scores calculated once.
@@ -659,4 +659,4 @@ A feature is done when it is implemented or has an agreed manual fallback, has p
 
 **Guiding principle:** The software supports the celebration. It must never become a source of delay, embarrassment or unnecessary complexity.
 
-**KAIREZ — Opportune Breakforth Time. A Royal Celebration. A Shared Legacy.**
+**KAREZ — Opportune Breakforth Time. A Royal Celebration. A Shared Legacy.**

@@ -1,4 +1,4 @@
-# KAIREZ — replace the sample data before the wedding
+# KAREZ — replace the sample data before the wedding
 
 The app starts with sample quiz questions and a rehearsal watermark. No actual wedding photos, film, personal quiz answers or guest list are bundled. The date/theme/names are from our project brief; confirm exact display wording with the wedding team.
 

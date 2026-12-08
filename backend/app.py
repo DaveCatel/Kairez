@@ -1,4 +1,4 @@
-"""KAIREZ local-first MVP. Single event; SQLite WAL, FastAPI, React frontend."""
+"""KAREZ local-first MVP. Single event; SQLite WAL, FastAPI, React frontend."""
 import os, json, time, secrets, hashlib, sqlite3, hmac, io, csv, threading
 from pathlib import Path
 from contextlib import contextmanager, asynccontextmanager
@@ -68,7 +68,7 @@ async def lifespan(app):
         if 'unique_used' not in [r['name'] for r in c.execute('PRAGMA table_info(mosaics)')]: c.execute('ALTER TABLE mosaics ADD COLUMN unique_used INTEGER')
         c.execute("UPDATE mosaics SET status='failed',error='Interrupted by restart' WHERE status='building'")
     yield
-app=FastAPI(title='KAIREZ',version='0.5.1',lifespan=lifespan,docs_url='/docs' if os.getenv('KAIREZ_DEV')=='1' else None,redoc_url=None,openapi_url='/openapi.json' if os.getenv('KAIREZ_DEV')=='1' else None)
+app=FastAPI(title='KAREZ',version='0.5.1',lifespan=lifespan,docs_url='/docs' if os.getenv('KAIREZ_DEV')=='1' else None,redoc_url=None,openapi_url='/openapi.json' if os.getenv('KAIREZ_DEV')=='1' else None)
 # Only public frontend assets are served; backend data and project configuration stay private.
 for url, directory in [('/static/src', FRONTEND/'src'), ('/static/vendor', FRONTEND/'offline/vendor'), ('/static/build', BUILD)]:
     if directory.is_dir():
@@ -253,7 +253,10 @@ class WeddingConfig(BaseModel):
     welcome_message:str=Field(min_length=1,max_length=250)
 def wedding_config():
     p=DATA/'wedding.json'
-    return WeddingConfig.model_validate_json((p if p.exists() else BASE/'content/wedding.json').read_text(encoding='utf-8'))
+    config = WeddingConfig.model_validate_json((p if p.exists() else BASE/'content/wedding.json').read_text(encoding='utf-8'))
+    if config.name.upper() == 'KAIREZ':
+        config.name = 'KAREZ'
+    return config
 @app.get('/api/wedding')
 def wedding():
     b=wedding_config().model_dump();p=DATA/'background.jpg'
@@ -297,7 +300,7 @@ def export_questions(r=Depends(admin)):
     with db() as c:
         qs=allrows(c,"SELECT kind,prompt,choices,correct,points,duration,round FROM questions WHERE phase='ready' ORDER BY id")
         for q in qs:q['choices']=json.loads(q['choices'])
-    return JSONResponse(qs,headers={'Content-Disposition':'attachment; filename="kairez-ready-questions.json"'})
+    return JSONResponse(qs,headers={'Content-Disposition':'attachment; filename="karez-ready-questions.json"'})
 @app.post('/api/admin/questions/{qid}/{action}')
 def action_question(qid:int,action:str,r=Depends(operator)):
     with db(True) as c:
@@ -537,7 +540,7 @@ def export(kind:str,r=Depends(admin)):
         elif kind=='draws':rows=allrows(c,'SELECT * FROM draws')
         elif kind=='audit':rows=allrows(c,'SELECT * FROM audit')
         else:fail('Unknown export',404)
-    return JSONResponse(rows,headers={'Content-Disposition':f'attachment; filename="kairez-{kind}.json"'})
+    return JSONResponse(rows,headers={'Content-Disposition':f'attachment; filename="karez-{kind}.json"'})
 @app.get('/api/question-media/{qid}')
 def question_media(qid:int,req:Request):
     with db() as c:q=one(c,'SELECT * FROM questions WHERE id=?',(qid,));s=state(c)

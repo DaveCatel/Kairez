@@ -1,4 +1,4 @@
-# KAIREZ v0.3.0 — Live show operator runbook
+# KAREZ v0.3.0 — Live show operator runbook
 
 ## Roles and connections
 

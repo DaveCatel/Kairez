@@ -53,7 +53,7 @@ export class Display extends Page {
         content = el('div', null, div('eyebrow', 'The Royal Arena'), el('h1', null, 'Leaderboard'), a.length ? div('stage-podium', a.slice(0, 3).map((r, i) => el('article', { key: r.label, className: `podium podium-${i + 1}` }, el('span', { className: 'podium-rank' }, `${r.rank === 1 ? '♛ ' : ''}#${r.rank}`), el('h2', null, r.label), el('strong', null, r.score), el('span', null, 'POINTS')))) : el('h2', null, 'Awaiting the first results'), div('stage-rank-list', a.slice(3, 5).map(r => el('div', { key: r.label }, el('span', null, `#${r.rank} · ${r.label}`), el('strong', null, r.score)))));
     else if (mode === 'blessings') {
         const v = a[index];
-        content = el('div', null, div('eyebrow', 'The Royal Blessing Wall'), v ? el('div', null, el('p', { className: 'screen-message' }, `“${v.message}”`), el('h2', null, `— ${v.name || 'Anonymous'}`)) : el('div', null, el('h1', null, 'Words of Love & Blessings'), el('h2', null, 'Scan the KAIREZ code to participate')));
+        content = el('div', null, div('eyebrow', 'The Royal Blessing Wall'), v ? el('div', null, el('p', { className: 'screen-message' }, `“${v.message}”`), el('h2', null, `— ${v.name || 'Anonymous'}`)) : el('div', null, el('h1', null, 'Words of Love & Blessings'), el('h2', null, 'Scan the KAREZ code to participate')));
     }
     else if (mode === 'draw')
         content = el('div', { key: s.draw?.id || 0 }, div('eyebrow', 'Royal Fortune Wheel'), s.draw && div('fortune-disc', el('span', null, '✦')), div('wheel-number ' + (s.draw ? 'reveal-winner' : ''), s.draw?.label || 'Ready'), el('h2', null, s.draw?.prize || 'Awaiting the next draw'));

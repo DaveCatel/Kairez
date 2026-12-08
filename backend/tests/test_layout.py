@@ -10,7 +10,7 @@ def test_frontend_layout():
     with TestClient(app) as client:
         response = client.get('/')
         assert response.status_code == 200
-        assert 'KAIREZ' in response.text
+        assert 'KAREZ' in response.text
         for path in re.findall(r'(?:src|href)="(/static/[^" ]+)"', response.text):
             asset = client.get(path)
             assert asset.status_code == 200, path

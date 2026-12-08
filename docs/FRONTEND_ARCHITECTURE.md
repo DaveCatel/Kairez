@@ -1,4 +1,4 @@
-# KAIREZ v0.4.0 — Frontend component map
+# KAREZ v0.4.0 — Frontend component map
 
 The two entry points are `frontend/src/main.jsx` (React 18/Vite, recommended) and `frontend/src/main.js` (offline rehearsal runtime, loaded by `frontend/offline/index.html`). Both mount the same `App` and page components. No HTML-string rendering or legacy `innerHTML` page scripts are used. The browser is not authoritative for game state, deadlines, roles or scores.
 

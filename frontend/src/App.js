@@ -52,6 +52,6 @@ export default class App extends React.Component {
     setBrand = b => { document.title = `${b.name} — ${b.subtitle}`; this.setState({ b }); };
     notify = notice => { this.setState({ notice }); clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ notice: '' }), 4500); };
     render() { const { b, role, ready, error, notice } = this.state, Component = routes[this.path]; if (error)
-        return div('shell', el('h1', null, 'KAIREZ'), div('notice', error), el('a', { href: '/admin/login' }, 'Staff sign-in'), el('p', null, el('a', { href: '/' }, 'Return home')), el('button', {onClick:()=>location.reload()}, 'Retry connection')); if (!ready)
-        return div('shell', el('p', null, 'Loading KAIREZ…')); return el(React.Fragment || 'div', null, Component ? h(Component, { b, role, path: this.path, notify: this.notify, setBrand: this.setBrand }) : h(Shell, { b, role, notify: this.notify }, el('h1', null, 'Page not found')), notice && el('div', { className: 'status-note', role: 'status', 'aria-live': 'polite' }, notice)); }
+        return div('shell', el('h1', null, 'KAREZ'), div('notice', error), el('a', { href: '/admin/login' }, 'Staff sign-in'), el('p', null, el('a', { href: '/' }, 'Return home')), el('button', {onClick:()=>location.reload()}, 'Retry connection')); if (!ready)
+        return div('shell', el('p', null, 'Loading KAREZ…')); return el(React.Fragment || 'div', null, Component ? h(Component, { b, role, path: this.path, notify: this.notify, setBrand: this.setBrand }) : h(Shell, { b, role, notify: this.notify }, el('h1', null, 'Page not found')), notice && el('div', { className: 'status-note', role: 'status', 'aria-live': 'polite' }, notice)); }
 }

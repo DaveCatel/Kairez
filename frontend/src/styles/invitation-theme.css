@@ -1,16 +1,31 @@
-/* KAIREZ v0.5 — invitation-inspired tokens. Original invitation CSS was not available.
-   Replace these tokens with the designer's verified palette; no CDN dependencies. */
+/* Invitation palette shared by guest, staff and LED views. */
 :root {
-  --bg:#15100e; --surface:#281e18; --gold:#e6bf64; --ivory:#fff5df;
-  --muted:#d7c7aa; --line:#806238; --green:#a6e6b8; --red:#ffc0b6;
-  --royal-bronze:#a87625; --royal-champagne:#f6e2b0; --royal-ink:#1e150b;
-  --royal-panel:rgba(40,30,24,.92); --royal-panel-deep:#211812;
-  --royal-shade:rgba(21,16,14,.78); --royal-border:rgba(230,191,100,.32);
-  --royal-serif:Georgia,'Times New Roman',serif;
+  --burgundy: #5C1020;
+  --burgundy-deep: #3C0813;
+  --burgundy-light: #7E1D33;
+  --paper: #FCF8F0;
+  --champagne: #F5EBD8;
+  --ink: #3A1A14;
+  --gold-light: #F1DB9A;
+  --royal-bronze: #8E6A22;
+  --gold: #C9A04A;
+  --bg: var(--burgundy-deep);
+  --surface: var(--burgundy);
+  --ivory: var(--paper);
+  --muted: var(--champagne);
+  --line: var(--royal-bronze);
+  --green: #A6E6B8;
+  --red: #FFC0B6;
+  --royal-champagne: var(--gold-light);
+  --royal-ink: var(--ink);
+  --royal-panel: var(--burgundy);
+  --royal-panel-deep: var(--burgundy-deep);
+  --royal-border: rgba(201,160,74,.58);
+  --royal-serif: Georgia,'Times New Roman',serif;
 }
 body{background:var(--bg);color:var(--ivory)}
 .wedding-backdrop{background:var(--bg)}
-.wedding-shade{background:linear-gradient(180deg,rgba(21,16,14,.08),rgba(21,16,14,.36) 47%,var(--royal-shade))}
+.wedding-shade{background:linear-gradient(180deg,transparent,rgba(60,8,19,.35) 47%,var(--bg))}
 .wedding-frame{border-color:var(--royal-border);inset:12px}
 .wedding-frame:after{content:'';position:absolute;inset:5px;border:1px solid var(--royal-border);opacity:.45}
 .nav{border-color:var(--royal-border);gap:12px}.nav a{color:var(--royal-champagne)}
@@ -31,11 +46,11 @@ input:not([type=checkbox]),select,textarea,.cue-preview{background:var(--royal-p
 .notice,.status-note{background:var(--royal-panel-deep);border-color:var(--line);color:var(--ivory)}
 .notice.show-offline,.stage-connection{background:#4a2420;border-color:#ffc0b6;color:#fff5df}
 .show-online{background:#1c3527;color:#c9f5d5;border-color:#7fb58c}.show-emergency .danger{background:#643131;color:#ffe4df;border-color:#ad7771}
-.status{background:#223a2b;color:var(--green)}.option{background:var(--royal-panel-deep);border-color:var(--line);color:var(--ivory)}.option.selected{background:#58401c}.option.correct{background:#244b34;color:#fff}
-.timer-track,.bar{background:#493b2c}.timer-track span,.bar span{background:linear-gradient(90deg,var(--royal-bronze),var(--royal-champagne))}
-.stage-choice,.stage-choice:nth-child(n){background:linear-gradient(120deg,#4a331b,#281e18);border-color:var(--royal-border);color:var(--ivory)}.stage-choice.right{background:#224731;border-color:#a6e6b8}.stage-choice.wrong{opacity:.8}.stage-letter{color:var(--royal-champagne)}
-.stage-result-text{color:var(--royal-champagne)}.stage-choice .stage-vote-fill{background:#e6bf6438}.stage-choice.right .stage-vote-fill{background:#a6e6b840}
-.podium{background:var(--royal-panel);border-color:var(--royal-border)}.podium-1{background:linear-gradient(145deg,#61451e,#2a1d11);border-color:var(--gold)}
+.status{background:#223a2b;color:var(--green)}.option{background:var(--royal-panel-deep);border-color:var(--line);color:var(--ivory)}.option.selected{background:var(--burgundy-light)}.option.correct{background:#244b34;color:#fff}
+.timer-track,.bar{background:var(--burgundy-light)}.timer-track span,.bar span{background:linear-gradient(90deg,var(--royal-bronze),var(--royal-champagne))}
+.stage-choice,.stage-choice:nth-child(n){background:linear-gradient(120deg,var(--burgundy-light),var(--burgundy));border-color:var(--royal-border);color:var(--ivory)}.stage-choice.right{background:#224731;border-color:#a6e6b8}.stage-choice.wrong{opacity:.8}.stage-letter{color:var(--royal-champagne)}
+.stage-result-text{color:var(--royal-champagne)}.stage-choice .stage-vote-fill{background:#c9a04a38}.stage-choice.right .stage-vote-fill{background:#a6e6b840}
+.podium{background:var(--royal-panel);border-color:var(--royal-border)}.podium-1{background:linear-gradient(145deg,var(--burgundy-light),var(--burgundy-deep));border-color:var(--gold)}
 .display:before{border-color:var(--royal-border)}.display.blank:before{display:none}.display.blank{background:#000!important}.display .display-wordmark{letter-spacing:.15em;color:var(--gold)}
 .display .stage-question h1{overflow-wrap:anywhere}.display .stage-choice-text{overflow-wrap:anywhere}.display .stage-qhead{padding-right:0}.display .stage-question{max-height:86vh}.display .stage-qfoot{flex-wrap:wrap}.display .stage-qfoot .timer-track{min-width:60px}
 .screen-message{color:var(--ivory);font-size:clamp(22px,3.7vw,72px)}.photo-theme-preview{border-color:var(--royal-border);background:var(--bg)}.photo-theme-preview:after{color:var(--royal-champagne)}
@@ -46,3 +61,35 @@ input:not([type=checkbox]),select,textarea,.cue-preview{background:var(--royal-p
 @media(max-width:500px){.wedding-frame{inset:5px}.wedding-frame:after{inset:3px}.hero{padding:30px 8px 24px}.hero h1{letter-spacing:.1em}.tile{min-height:136px}.tile h3{font-size:1.08rem}.guest .grid{gap:10px}.guest .grid .tile{padding:13px}.stage-tools{right:6px}.guide-strip{padding:12px}}
 @media(max-width:340px){.guest .grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Ivory stationery against the invitation's burgundy backdrop. */
+.shell .card, .shell .guide-strip {
+  color-scheme: light;
+  --ivory: var(--ink);
+  --muted: #7C6152;
+  --gold: var(--burgundy);
+  --royal-panel: var(--paper);
+  --royal-panel-deep: var(--champagne);
+  --royal-champagne: var(--burgundy);
+  --green: #235D36;
+  --red: var(--burgundy-light);
+  color: var(--ink);
+}
+.shell .card button:not(.secondary):not(.danger):not(.option),
+.shell .card .button:not(.secondary) {
+  background: linear-gradient(135deg,var(--burgundy-light),var(--burgundy-deep));
+  color: var(--paper);
+}
+.card .status {background: #DDEEE1}
+.card .option.selected {background: var(--champagne); border-color: var(--burgundy)}
+.card .option.correct {background: #244B34; color: white}
+.card .option.selected:not(.correct) {box-shadow: inset 4px 0 var(--burgundy)}
+.card.tile:after, .card.tile .num {color: var(--royal-bronze)}
+.ops-metrics div, .demo-label, .stage-tools button {
+  background: var(--burgundy);
+  border-color: var(--royal-bronze);
+  color: var(--gold-light);
+}
+.ops-metrics div {background: var(--royal-panel-deep)}
+.fortune-disc {background: repeating-conic-gradient(var(--gold) 0deg 30deg,var(--burgundy) 30deg 60deg,var(--champagne) 60deg 90deg,var(--burgundy-light) 90deg 120deg)}
+.fortune-disc span {background: var(--champagne); color: var(--burgundy); border-color: var(--royal-bronze)}

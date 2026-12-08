@@ -1,10 +1,10 @@
-# KAIREZ — The Royal Wedding Experience
+# KAREZ — The Royal Wedding Experience
 
 **Version 0.5.1 — Repository organization patch (same v0.5.0 experiences)**  
 Kairos & Pharez · 12 December 2026 · *Opportune Breakforth Time*  
 Two Hearts. One Covenant. One Throne. One Legacy.
 
-This repository implements an upgraded working version of the seven experiences in `docs/REQUIREMENTS.md`. It is a standalone companion to the wedding invitation; no access to the invitation's guest passes or RSVP records is needed. The invitation wording and gold decorative ribbon were verified. The original stylesheet was not accessible; the new warm gold/champagne/ivory/deep-dark palette is an approximation, not an exact colour match. Edit centralized tokens in `frontend/src/styles/invitation-theme.css` after the designer supplies verified colours.
+This repository implements an upgraded working version of the seven experiences in `docs/REQUIREMENTS.md`. It is a standalone companion to the wedding invitation; no access to the invitation's guest passes or RSVP records is needed. The shared palette uses burgundy, antique gold, champagne, and ivory from the invitation. Edit the theme in `frontend/src/styles/invitation-theme.css`.
 
 See `docs/RELEASE_NOTES.md` for the new features and verified tests, and **`docs/REPLACE_CONTENT.md` for the exact content replacement and disposable rehearsal procedure.**
 
@@ -171,5 +171,5 @@ See `docs/SHOW_RUNBOOK.md` for the new live controls and `docs/history/HANDOFF.m
 Run Python helpers from `backend/`. Run Docker commands from the repository root.
 
 - `python tools/backup_event.py --source data --destination backups/event-01 --server-stopped` copies the complete stopped-server data directory and writes a SHA-256 manifest. Keep the backup private.
-- `pip install "qrcode[pil]"` then `python tools/create_qr.py --url http://192.168.88.10:8000/ --output KAIREZ_guest_QR.png` generates a public guest QR. Replace the example with your server's actual reachable LAN URL. Test by scanning from a phone. Never distribute captain codes in the public QR.
+- `pip install "qrcode[pil]"` then `python tools/create_qr.py --url http://192.168.88.10:8000/ --output KAREZ_guest_QR.png` generates a public guest QR. Replace the example with your server's actual reachable LAN URL. Test by scanning from a phone. Never distribute captain codes in the public QR.
 - `docker build -f backend/Dockerfile.react -t kairez:0.5.1 .` builds the React 18 bundle in a Node stage; the existing Dockerfile provides the offline rehearsal path. Neither Docker build was tested in this environment.
