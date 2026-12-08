@@ -33,7 +33,10 @@ Install test dependency `httpx` and run from the `backend/` directory in PowerSh
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install httpx
+# Use a separate PostgreSQL database with no karez schema.
+$env:KAREZ_REHEARSAL_DATABASE_URL = '<rehearsal-postgres-uri>'
 .\.venv\Scripts\python.exe tools/seed_rehearsal.py --directory rehearsal-data
+$env:DATABASE_URL = $env:KAREZ_REHEARSAL_DATABASE_URL
 $env:KAIREZ_DATA = (Join-Path (Get-Location) 'rehearsal-data')
 $env:KAIREZ_ADMIN_PASSWORD = 'YOUR_OWN_LONG_REHEARSAL_PASSWORD'
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 0.0.0.0 --port 8000 --workers 1
@@ -43,4 +46,4 @@ The seeder refuses an existing directory or default live `backend/data/` directo
 
 ## Switch to the actual wedding
 
-Stop Uvicorn. Back up rehearsal data if desired. Use a **new** directory, e.g. `live-data`, via `KAIREZ_DATA`. Set actual staff secrets. Start the server. Import approved content, configure the table count, replace the target and film, enter prizes, verify the wedding theme and then run the readiness checklist. The actual wedding database must never contain seeded demonstration entries. Keep backups encrypted or physically secured. Do not remove the rehearsal watermark until the release is approved.
+Stop Uvicorn. Back up rehearsal data if desired. Set `DATABASE_URL` to the initialized live PostgreSQL database. Use a **new** directory, e.g. `live-data`, via `KAIREZ_DATA`. Set actual staff secrets. Start the server. Import approved content, configure the table count, replace the target and film, enter prizes, verify the wedding theme and then run the readiness checklist. The actual wedding database must never contain seeded demonstration entries. Keep backups encrypted or physically secured. Do not remove the rehearsal watermark until the release is approved.

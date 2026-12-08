@@ -1,3 +1,4 @@
+from contextlib import closing
 """Run real React rendering and backend APIs via a local HTTP bridge. Network navigation
 is not exercised. Module import/export statements are wrapped for the isolated harness.
 """
@@ -7,6 +8,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from playwright.sync_api import sync_playwright
 BASE=Path(__file__).resolve().parents[1];sys.path.insert(0,str(BASE))
+os.environ["DATABASE_URL"] = os.environ["KAREZ_TEST_DATABASE_URL"]
 os.environ['KAIREZ_DATA']=tempfile.mkdtemp(prefix='kairez-react-dom-');os.environ['KAIREZ_ADMIN_PASSWORD']='dom-test-only'
 from app import app
 FRONTEND=BASE.parent/'frontend'
@@ -31,7 +33,7 @@ def wrap_module(path):
 order=['services/api.js','components/ui.js','components/Question.js', 'pages/guest/LivePage.js','pages/guest/Home.js','pages/guest/Game.js','pages/guest/Blessings.js','pages/guest/Photos.js','pages/guest/Mosaic.js','pages/guest/Info.js','pages/guest/Leaderboard.js','pages/staff/Login.js','pages/staff/Moderation.js','pages/staff/Judging.js','pages/staff/QuestionFields.js','pages/staff/Content.js','pages/control/CoupleForm.js','pages/control/ShowDesk.js','pages/control/Control.js','pages/Display.js','App.js','main.js']
 JS='const modules={};\n'+'\n'.join(wrap_module(SRC/p) for p in order)
 CSS=(SRC/'styles/style.css').read_text()+'\n'+(SRC/'styles/react-theme.css').read_text()+'\n'+(SRC/'styles/invitation-theme.css').read_text()
-with TestClient(app) as admin,TestClient(app) as guest,sync_playwright() as pw:
+with TestClient(app) as admin, closing(TestClient(app)) as guest,sync_playwright() as pw:
     assert admin.post('/api/admin/login',json={'role':'admin','password':'dom-test-only'}).is_success
     table=admin.post('/api/admin/teams/generate',json={'count':2}).json()[0]
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox']);errors=[]

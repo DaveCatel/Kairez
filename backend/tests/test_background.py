@@ -1,3 +1,4 @@
+from contextlib import closing
 import io,os,tempfile
 from PIL import Image
 from fastapi.testclient import TestClient
@@ -6,7 +7,7 @@ os.environ.setdefault('KAIREZ_ADMIN_PASSWORD','test-ADMIN')
 from app import app
 
 def test_background():
-    with TestClient(app) as admin, TestClient(app) as guest:
+    with TestClient(app) as admin, closing(TestClient(app)) as guest:
         assert guest.get('/api/wedding/background').headers['content-type'].startswith('image/')
         buf=io.BytesIO();Image.new('RGB',(800,600),'gold').save(buf,'JPEG');raw=buf.getvalue()
         files={'file':('portrait.jpg',raw,'image/jpeg')}

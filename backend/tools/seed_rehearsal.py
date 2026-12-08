@@ -4,12 +4,18 @@ Usage: python tools/seed_rehearsal.py --directory rehearsal-data
 """
 import argparse, os, sys, secrets, csv, io, shutil, time
 from pathlib import Path
+from contextlib import closing
 from PIL import Image, ImageDraw
 BASE=Path(__file__).resolve().parents[1];sys.path.insert(0,str(BASE))
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--directory',default='rehearsal-data');p.add_argument('--photos',type=int,default=24,choices=range(1,101));args=p.parse_args()
 folder=Path(args.directory).resolve()
 if folder.exists():p.error('Choose a NEW directory. Existing data is never overwritten.')
 if folder== (BASE/'data').resolve():p.error('Do not seed the live data directory.')
+from migrate_postgres import initialize
+if not os.getenv("KAREZ_REHEARSAL_DATABASE_URL"):
+    p.error("Set KAREZ_REHEARSAL_DATABASE_URL to a separate empty PostgreSQL database.")
+os.environ["DATABASE_URL"] = os.environ["KAREZ_REHEARSAL_DATABASE_URL"]
+initialize(os.environ["DATABASE_URL"], None)
 os.environ['KAIREZ_DATA']=str(folder)
 # Random temporary seed credential; operator chooses own password when running the server.
 os.environ['KAIREZ_ADMIN_PASSWORD']=secrets.token_urlsafe(24);os.environ['KAIREZ_HTTPS']='0'
@@ -29,7 +35,7 @@ with TestClient(app) as admin:
     for i in range(1,9):ok(admin.patch(f'/api/admin/teams/{i}',json={'eligible':True}))
     for prize in ['SAMPLE — Gift hamper','SAMPLE — Book gift','SAMPLE — Surprise package']:ok(admin.post('/api/admin/prizes',json={'label':prize,'quantity':2}))
     for i in range(1,args.photos+1):
-        with TestClient(app) as g:
+        with closing(TestClient(app)) as g:
             ok(g.post('/api/guest/session'))
             if i<=8:ok(g.post('/api/table/join',json={'code':teams[i-1]['code']}))
             r=ok(g.post('/api/photos',data={'consent':'true','display_ok':'true','mosaic_ok':'true','category':'The Joyful Table' if i<=8 else ''},files={'file':('sample.jpg',sample(i),'image/jpeg')}));ok(admin.patch(f"/api/admin/photos/{r['id']}",json={'status':'approved'}))

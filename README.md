@@ -1,5 +1,7 @@
 # KAREZ — The Royal Wedding Experience
 
+For Supabase PostgreSQL, importing an existing event, and hosting the Docker service, see [Deployment](docs/DEPLOYMENT.md).
+
 **Version 0.5.1 — Repository organization patch (same v0.5.0 experiences)**  
 Kairos & Pharez · 12 December 2026 · *Opportune Breakforth Time*  
 Two Hearts. One Covenant. One Throne. One Legacy.
@@ -30,7 +32,7 @@ Start/restart FastAPI and use `http://localhost:8000/`. FastAPI serves `frontend
 
 ## Upgrade from v0.5.0
 
-Stop the old server. Back up the entire old `data/` directory (or custom `KAIREZ_DATA` path). Copy it into the new `backend/data/` before starting the backend, or point `KAIREZ_DATA` at the existing directory using an absolute path. Do not overwrite a newly created database or reuse rehearsal data for production. Schema and API routes are unchanged. Keep the original archive until you have tested the new installation.
+For legacy SQLite events, use the import procedure in [Deployment](docs/DEPLOYMENT.md). For an initialized Supabase event, use its existing database and media folder.
 
 ## Operations manual
 
@@ -40,9 +42,9 @@ Read `docs/KAIREZ_v0.5.1_Operations_Manual.docx` before rehearsal; it covers set
 
 Sign in as admin → `/admin/content` → **Replace background portrait**. Choose an approved JPEG/PNG/WebP image up to 8 MB. Set portrait opacity (0–45%; default 18%) and crop position in Wedding branding, then save. The background file is stored as `background.jpg` inside `KAIREZ_DATA`, re-encoded and stripped of EXIF. It is publicly readable by design. A neutral vector silhouette is shown until a real photograph is provided. The portrait appears behind guest, staff and LED pages; blackout hides it entirely. Existing open pages refresh branding approximately every 15 seconds. The separate mosaic target remains configured in Event Control.
 
-## Backend quick start / offline React rehearsal (Windows PowerShell)
+## Backend quick start (Windows PowerShell)
 
-Extract the ZIP, open the `kairez` directory in VS Code and run from a fresh terminal:
+Set `DATABASE_URL` in the project-root `.env` to your initialized PostgreSQL database. Extract the ZIP, open the `kairez` directory in VS Code and run from a fresh terminal:
 
 ```powershell
 cd backend
@@ -67,7 +69,7 @@ uvicorn app:app --host 0.0.0.0 --port 8000 --workers 1
 
 ### Docker
 
-Copy `.env.example` to `.env` and fill in unique passwords; do not commit the file. From the project root run `docker compose up --build` (modern React). For isolated offline rehearsal, use `docker compose -f compose.yaml -f compose.rehearsal.yaml up --build`. The named volume persists the database and media. The Docker image has not been built in the supplied environment; verify on your machine. Use a single worker for this MVP.
+Copy `.env.example` to `.env` and fill in unique passwords; do not commit the file. From the project root run `docker compose up --build` (modern React). With `KAREZ_REHEARSAL_DATABASE_URL` set to a separate initialized PostgreSQL database, for rehearsal, use `docker compose -f compose.yaml -f compose.rehearsal.yaml up --build`. The named volume persists the media and branding. The Docker image has not been built in the supplied environment; verify on your machine. Use a single worker for this MVP.
 
 ## Routes
 
@@ -108,7 +110,7 @@ For another device on the venue network, use `http://SERVER_LAN_IP:8000/` rather
 
 ## Architecture and deliberate MVP deviations
 
-The frontend is now a React application, with individual activity pages and reusable UI components. The shared API remains FastAPI, SQLite WAL and state polling. TypeScript, PostgreSQL and WebSocket migration are intentionally deferred. React class components and `React.createElement` are used for compatibility with the bundled offline runtime; the Vite entry uses JSX and React 18 `createRoot`. Both entries share identical component source. No CDN dependencies at runtime.
+The frontend is now a React application, with individual activity pages and reusable UI components. The shared API remains FastAPI, PostgreSQL and state polling. React class components and `React.createElement` are used for compatibility with the bundled offline runtime; the Vite entry uses JSX and React 18 `createRoot`. Both entries share identical component source. No CDN dependencies at runtime.
 
 ```text
 kairez/
@@ -147,13 +149,13 @@ kairez/
 └── README.md
 ```
 
-`backend/data/` is created at runtime; SQLite and processed photos persist here. Set `KAIREZ_DATA` to use another directory. Keep this folder off Git. Environment credentials are role-specific shared secrets for this single event; individual named staff accounts and MFA are not implemented. Staff login uses hashed random session tokens, same-site HTTP-only cookies, origin checks and basic process-local rate limits. This is not a comprehensive production security audit. Guest photo processing re-encodes JPEG and strips EXIF. Upload size is capped at 8 MB in application logic; configure a request body limit at the reverse proxy too. No raw HTML guest content is rendered.
+`backend/data/` is created at runtime; uploaded files and branding persist here. Set `KAIREZ_DATA` to use another directory. Keep this folder off Git. Environment credentials are role-specific shared secrets for this single event; individual named staff accounts and MFA are not implemented. Staff login uses hashed random session tokens, same-site HTTP-only cookies, origin checks and basic process-local rate limits. This is not a comprehensive production security audit. Guest photo processing re-encodes JPEG and strips EXIF. Upload size is capped at 8 MB in application logic; configure a request body limit at the reverse proxy too. No raw HTML guest content is rendered.
 
-For backups, stop the server and copy the whole data directory (database, media, target, film); restart and test restoration on a spare host. Do not simply copy a live SQLite DB without accounting for WAL. Export approved blessings and results using admin controls. Use private storage and delete unneeded guest content after the agreed retention period. There is no automatic cleanup job yet.
+Back up PostgreSQL and the media directory separately. Stop event writes while capturing a matched pair, keep the backups private, and test restoration on a separate host.
 
 ## Tests
 
-Run Python tests from `backend/` and npm commands from `frontend/`.
+Initialize a disposable PostgreSQL database using `tools/migrate_postgres.py --empty` with its `DATABASE_URL`, then set `KAREZ_TEST_DATABASE_URL` to that database. Use a fresh event for each full test run. Run Python tests from `backend/` and npm commands from `frontend/`.
 
 ```bash
 pip install pytest httpx

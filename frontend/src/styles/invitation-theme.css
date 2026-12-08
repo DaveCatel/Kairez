@@ -93,3 +93,39 @@ input:not([type=checkbox]),select,textarea,.cue-preview{background:var(--royal-p
 .ops-metrics div {background: var(--royal-panel-deep)}
 .fortune-disc {background: repeating-conic-gradient(var(--gold) 0deg 30deg,var(--burgundy) 30deg 60deg,var(--champagne) 60deg 90deg,var(--burgundy-light) 90deg 120deg)}
 .fortune-disc span {background: var(--champagne); color: var(--burgundy); border-color: var(--royal-bronze)}
+
+/* Keep activity links usable before observation and during navigation. */
+.activity-grid .tile {transform: none}
+.activity-grid .tile:is(:active, :focus-visible) {
+  background: var(--champagne);
+  border-color: var(--royal-bronze);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .activity-grid .activity-entered {
+    animation: activity-arrive 360ms ease-out;
+  }
+  .activity-grid .tile {
+    transition: transform 140ms ease-out, background-color 140ms, box-shadow 140ms;
+  }
+  .activity-grid .tile:active {
+    transform: scale(.98);
+    transition-duration: 60ms;
+  }
+  .guest .page-fields {
+    animation: activity-content-arrive 240ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .activity-grid .tile:hover:not(:active) {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px #0003;
+    }
+  }
+}
+@keyframes activity-arrive {
+  from {opacity: .68; translate: 0 12px}
+  to {opacity: 1; translate: 0 0}
+}
+@keyframes activity-content-arrive {
+  from {opacity: .78; translate: 0 5px}
+  to {opacity: 1; translate: 0 0}
+}

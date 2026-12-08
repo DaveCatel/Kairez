@@ -35,6 +35,7 @@ def test_full_event():
         assert admin.post('/api/admin/questions/1/reveal').status_code==200
         assert admin.post('/api/admin/questions/1/reveal').status_code==200
         assert g1.get('/api/quiz/leaderboard').json()[0]['score']==100
+        assert admin.get('/api/admin/exports/leaderboard').json()[0]['score']==100
         assert admin.post('/api/admin/questions/4/open').status_code==200
         assert g1.post('/api/answer',json={'question_id':4,'choice':1}).status_code==200
         assert admin.post('/api/admin/questions/4/lock').status_code==200
@@ -82,7 +83,7 @@ def test_full_event():
         assert admin.patch(f'/api/admin/photos/{pid}',json={'status':'rejected'}).status_code==200
         assert anon.get(f'/api/mosaic/{m}/image').status_code==404
         assert admin.post('/api/admin/questions/2/open').status_code==200
-        with db(True) as c:c.execute('UPDATE questions SET deadline=? WHERE id=2',(time.time()-1,))
+        with db(True) as c:c.execute('UPDATE questions SET deadline=%s WHERE id=2',(time.time()-1,))
         assert g1.post('/api/answer',json={'question_id':2,'choice':1}).status_code==409
         assert admin.post('/api/admin/questions/2/reveal').status_code==200
         # 100 simultaneous unique captains, database enforced uniqueness.

@@ -2,6 +2,8 @@ services:
   kairez:
     build:
       dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: ${KAREZ_REHEARSAL_DATABASE_URL:?Set a separate rehearsal PostgreSQL URI}
     volumes: ["kairez-rehearsal:/data"]
 volumes:
   kairez-rehearsal:

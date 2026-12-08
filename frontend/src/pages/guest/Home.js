@@ -1,9 +1,29 @@
 import { el, div, card, link, Page } from '../../components/ui.js';
-import { Question } from '../../components/Question.js';
-import { api } from '../../services/api.js';
+import React from 'react';
+
 const tiles = [['/play', 'The Royal Arena', 'Compete with your table', '✦'], ['/vote', 'Two Hearts, One Mind', 'Predict the couple’s answers', '♡'], ['/blessings', 'Royal Blessing Wall', 'Share a prayer or message', '✧'], ['/fortune', 'Royal Fortune Wheel', 'Follow the live draw on the LED', '✺'], ['/story', 'A Story Written by Grace', 'Enjoy the premiere on the LED', '▷'], ['/photos', 'Royal Portrait Challenge', 'Capture joyful memories', '▣'], ['/mosaic', 'One Love, Many Faces', 'Contribute to our portrait', '▦'], ['/leaderboard', 'Leaderboard', 'See published team scores', '♜']];
 export class Home extends Page {
-    render() { const b = this.props.b; return this.wrap(el('section', { className: 'hero' }, div('crest', '♕'), div('eyebrow', b.subtitle), el('h1', null, b.name), el('h2', null, `${b.couple_first} & ${b.couple_second}`), el('p', { className: 'theme-line' }, b.theme), el('p', { className: 'muted' }, b.tagline), el('span', { className: 'date-pill' }, b.date_display), el('p', { className: 'welcome-copy' }, b.welcome_message)), div('guide-strip', el('p', null, 'Welcome, honoured guest. Join an activity below.'), link('/help', 'How to participate')), div('grid', tiles.map(([url, t, d, icon], i) => link(url, el('div', null, el('span', { className: 'num' }, String(i + 1).padStart(2, '0')), el('h3', null, t), el('span', { className: 'muted' }, d)), { key: url, className: 'card tile', style: { '--tile-icon': `'${icon}'` } }))), el('p', { className: 'muted' }, 'No installation needed. Participation is voluntary.')); }
+    activityGrid = React.createRef();
+
+    componentDidMount() {
+        super.componentDidMount();
+        if (!window.IntersectionObserver) return;
+        this.tileObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('activity-entered');
+                this.tileObserver.unobserve(entry.target);
+            }
+        }, { threshold: 0.12 });
+        for (const tile of this.activityGrid.current.children) this.tileObserver.observe(tile);
+    }
+
+    componentWillUnmount() {
+        this.tileObserver?.disconnect();
+        super.componentWillUnmount();
+    }
+
+    render() { const b = this.props.b; return this.wrap(el('section', { className: 'hero' }, div('crest', '♕'), div('eyebrow', b.subtitle), el('h1', null, b.name), el('h2', null, `${b.couple_first} & ${b.couple_second}`), el('p', { className: 'theme-line' }, b.theme), el('p', { className: 'muted' }, b.tagline), el('span', { className: 'date-pill' }, b.date_display), el('p', { className: 'welcome-copy' }, b.welcome_message)), div('guide-strip', el('p', null, 'Welcome, honoured guest. Join an activity below.'), link('/help', 'How to participate')), el('div', { className: 'grid activity-grid', ref: this.activityGrid }, tiles.map(([url, t, d, icon], i) => link(url, el('div', null, el('span', { className: 'num' }, String(i + 1).padStart(2, '0')), el('h3', null, t), el('span', { className: 'muted' }, d)), { key: url, className: 'card tile', style: { '--tile-icon': `'${icon}'` } }))), el('p', { className: 'muted' }, 'No installation needed. Participation is voluntary.')); }
 }
 
 export class Help extends Page {
