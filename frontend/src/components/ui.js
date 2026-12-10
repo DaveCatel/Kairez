@@ -1,4 +1,5 @@
 import React from 'react';
+import { GuestShell } from './Invitation.js';
 import { api, modes } from '../services/api.js';
 export const h = React.createElement;
 export const F = React.Fragment || 'div';
@@ -20,7 +21,10 @@ export const form = (fn, ...children) => el('form', { onSubmit: fn }, children);
 export const modeOptions = Object.entries(modes);
 export const demo = b => b.demo && el('span', { className: 'demo-label' }, 'REHEARSAL · SAMPLE CONTENT');
 export function Backdrop({ b }) { return el('div', { className: 'wedding-backdrop', 'aria-hidden': 'true', style: { '--portrait-opacity': (b.background_opacity ?? 18) / 100, '--portrait-position': b.background_position || 'center center' } }, el('div', { className: 'wedding-photo', style: { backgroundImage: `url("/api/wedding/background?v=${encodeURIComponent(b.background_revision || 0)}")` } }), div('wedding-shade'), div('wedding-frame')); }
-export function Shell({ b, role, children, notify }) { const nav = role ? [[['admin', 'operator'].includes(role), '/admin/show', 'Show Desk'], [['admin', 'operator'].includes(role), '/admin/control', 'Control'], [['admin', 'moderator'].includes(role), '/admin/moderation', 'Moderation'], [['admin', 'judge1', 'judge2', 'judge3'].includes(role), '/admin/judging', 'Judging'], [role === 'admin', '/admin/content', 'Content'], [['admin', 'operator', 'display'].includes(role), '/display', 'LED']].filter(x => x[0]).map(x => link(x[1], x[2], { key: x[1] })) : []; return el(F, null, h(Backdrop, { b }), el('main', { className: 'shell ' + (role ? 'staff-shell' : 'guest') }, el('header', { className: 'nav' }, link('/', b.name, { className: 'brand' }), role ? el('nav', { className: 'row' }, nav, button('Sign out', async () => { try {
+export function Shell({ b, role, children, notify, path }) {
+    if (path && !path.startsWith('/admin') && path !== '/display')
+        return h(GuestShell, { b, path }, children);
+    const nav = role ? [[['admin', 'operator'].includes(role), '/admin/show', 'Show Desk'], [['admin', 'operator'].includes(role), '/admin/control', 'Control'], [['admin', 'moderator'].includes(role), '/admin/moderation', 'Moderation'], [['admin', 'judge1', 'judge2', 'judge3'].includes(role), '/admin/judging', 'Judging'], [role === 'admin', '/admin/content', 'Content'], [['admin', 'operator', 'display'].includes(role), '/display', 'LED']].filter(x => x[0]).map(x => link(x[1], x[2], { key: x[1] })) : []; return el(F, null, h(Backdrop, { b }), el('main', { className: 'shell ' + (role ? 'staff-shell' : 'guest') }, el('header', { className: 'nav' }, link('/', b.name, { className: 'brand' }), role ? el('nav', { className: 'row' }, nav, button('Sign out', async () => { try {
     await api('/api/admin/logout', 'POST');
     location.href = '/admin/login';
 }

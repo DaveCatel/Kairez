@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+body:has(.invitation), .invitation {
+  --bg:#782321; --bg-deep:#5E1A18; --gold-line:#D4B46A; --gold-cta:#C9A456;
+  --gold-title:#E8D296; --gold-deep:#9A7632; --ivory:#FAF3F0; --cocoa:#2E1412;
+  --gold:var(--gold-line); --muted:var(--ivory); --line:var(--gold-line);
+  --wash:rgba(250,243,240,.08); --card-text:#6b4a45; --number:#785922;
+  --a:#F1E0B5; --b:#E0BE7A; --c:#C08A58; --d:#3A1210;
+  --arch-light:#6B1D1D; --arch-dark:#4A1413;
+  --display:'Belinda Avenue','Bodoni Moda',Georgia,serif;
+  background:var(--bg); color:var(--ivory);
+}
+.invitation {position:relative; isolation:isolate; width:min(100%,430px); min-height:100dvh; margin:auto; font:400 17px/1.55 'Lora',Georgia,serif; overflow-wrap:anywhere;}
+.invitation-content {padding:max(22px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));}
+.invitation.landing {height:100dvh; padding:max(26px,env(safe-area-inset-top)) max(30px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(30px,env(safe-area-inset-left));}
+.landing .invitation-content {height:100%; overflow-y:auto; padding:20px 8px; scrollbar-width:thin; display:flex; flex-direction:column;}
+.landing .page-fields {margin-block:auto; flex:none;}
+.floral,.edge,.vine-frame,.inner-vines {pointer-events:none;}
+.vine-frame,.inner-vines {position:absolute; inset:14px; z-index:-1; color:var(--gold-line);}
+.corner,.edge {position:absolute; display:block;}
+.corner {width:96px;height:96px;}
+.tl,.top {top:0;left:0}.tr {top:0;right:0;transform:scaleX(-1)}.bl {bottom:0;left:0;transform:scaleY(-1)}.br {bottom:0;right:0;transform:scale(-1)}
+.edge {opacity:.7}.edge.top,.edge.bottom {width:calc(100% - 190px); height:14px;left:95px;}
+.edge.top {top:-4px}.edge.bottom {bottom:-4px;transform:scaleY(-1)}
+.edge.left,.edge.right {height:calc(100% - 190px);width:14px;top:95px;}
+.edge.left {left:-4px}.edge.right {right:-4px;transform:scaleX(-1)}
+.inner-vines .corner {width:72px;height:72px;opacity:.35;}
+.invitation:has(.guest-question) .bl {display:none}
+.invitation-front {text-align:center; max-width:334px; margin:auto;}
+.invitation .eyebrow,.proclamation,.portrait span,.date-line,.tile-number {font:600 12px/1.6 'Lora',Georgia,serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold-line);}
+.proclamation {max-width:27ch;margin:0 auto 18px;text-wrap:balance;}
+.arch {width:min(220px,100%); aspect-ratio:220/280; padding:7px; border:1px solid var(--gold-line); border-radius:110px 110px 0 0;margin:0 auto 20px;}
+.portrait,.tile-photo {position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,var(--arch-light),var(--arch-dark));}
+.portrait {height:100%;border-radius:inherit;display:grid;place-items:center;}
+.portrait span {font-size:10px;letter-spacing:.16em}
+.portrait img,.tile-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.invitation h1,.invitation h2,.invitation h3 {font:400 34px/1.16 var(--display);color:var(--gold-title);font-synthesis:none;margin:6px 0 12px;}
+.invitation h2 {font-size:26px}
+.invitation-front h1 {font-size:clamp(42px,11.7vw,50px);letter-spacing:-.045em;margin:0 auto 12px;}
+.date-line {color:var(--ivory);font-weight:500;letter-spacing:.18em;}
+.date-line:before {content:'';display:block;width:55%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent);margin:0 auto 12px;}
+.welcome {font-style:italic;max-width:33ch;margin:16px auto 20px;text-wrap:pretty;}
+.invitation .button,.invitation button[type=submit] {display:block;width:100%;padding:15px 10px;border:1px solid var(--gold-line);border-radius:3px;background:var(--gold-cta);color:var(--cocoa);font:600 14px/1.5 'Lora',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;}
+.invitation .secondary {margin-top:10px;background:var(--wash);color:var(--gold-title);}
+.invitation footer,.menu-note {font-size:13px;text-align:center;color:var(--gold-title);margin:24px 0 0;}
+.landing footer {font-size:11px;margin-top:16px;}
+.guest-nav,.invitation .row {display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.guest-nav {margin:0 18px 18px 0;}
+.invitation a:not(.button,.game-card) {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--gold-title);font-size:14px;}
+.divider {display:block;width:160px;height:20px;margin:10px auto 24px;color:var(--gold-line);}
+.invitation .page-fields>.eyebrow,.invitation .page-fields>h1,.invitation .card>h1 {text-align:center;}
+.invitation .card {background:transparent;box-shadow:none;border:none;padding:0;backdrop-filter:none;}
+.games-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.game-card {display:flex;flex-direction:column;background:var(--ivory);border:1px solid var(--gold-line);border-radius:6px;overflow:hidden;color:var(--cocoa);box-shadow:0 3px 9px color-mix(in srgb,var(--cocoa) 18%,transparent);}
+.tile-photo {height:112px;border-bottom:3px solid var(--gold-cta);background:linear-gradient(145deg,var(--gold-line),var(--gold-deep));}
+.tile-copy {position:relative;padding:12px 12px 28px;flex:1;}
+.tile-number {color:var(--number);}
+.tile-copy h2 {font-size:19px;color:var(--bg);margin:4px 0 6px;}
+.tile-copy p {font-size:13.5px;line-height:1.45;color:var(--card-text);margin:0;}
+.sprig {position:absolute;bottom:4px;right:4px;width:36px;height:36px;transform:scale(-1);color:var(--gold-deep);opacity:.5;}
+.invitation label {color:var(--ivory);font-size:15px;margin:14px 0;}
+.invitation :is(input:not([type=checkbox],[type=radio]),select,textarea) {border:1px solid var(--gold-line);background:var(--wash);color:var(--ivory);border-radius:3px;padding:12px;}
+.invitation option {background:var(--bg-deep);}
+.invitation textarea {min-height:130px;resize:vertical;}
+.invitation input[name=code] {text-transform:uppercase;font:400 30px var(--display);letter-spacing:.3em;text-align:center;}
+.invitation input[name=code]::placeholder {text-transform:none;font:italic 19px 'Lora',Georgia,serif;letter-spacing:normal;color:var(--gold-title);}
+.invitation .muted,.invitation .connection-note,.invitation .lock-note {color:var(--gold-title);}
+.invitation .connection-note {font-size:12px;}
+.invitation .segments {display:flex;border:1px solid var(--gold-line);border-radius:3px;padding:0;margin:16px 0 0;}
+.segments legend {font-size:15px;padding:0 5px;}
+.invitation .segments label {flex:1;position:relative;margin:0;text-align:center;}
+.segments input {position:absolute;opacity:0;}
+.segments span {display:grid;place-items:center;min-height:44px;cursor:pointer;}
+.segments input:checked+span {background:var(--gold-cta);color:var(--cocoa);}
+.segments input:focus-visible+span {outline:2px solid var(--ivory);outline-offset:-3px;}
+.invitation .receipt {position:relative;background:var(--ivory);color:var(--cocoa);padding:22px 40px 22px 20px;border-radius:4px;}
+.invitation .status,.invitation .notice {background:var(--bg-deep);color:var(--ivory);}
+.invitation .guest-question h1 {font-size:28px;line-height:1.3;color:var(--ivory);}
+.invitation .timer-track {height:4px;background:var(--bg-deep);margin:8px 0 20px;}
+.invitation .timer-track span {display:block;height:100%;background:var(--gold-cta);}
+.invitation .options {display:grid;grid-template-columns:1fr;gap:16px;}
+.invitation .option {display:flex;align-items:center;gap:14px;width:100%;min-height:96px;padding:22px 28px;clip-path:url(#wave);border:0;background:var(--a);color:var(--cocoa);font:500 17px/1.45 'Lora',Georgia,serif;overflow-wrap:anywhere;}
+.invitation .option:nth-child(4n+2) {background:var(--b)}.invitation .option:nth-child(4n+3) {background:var(--c)}.invitation .option:nth-child(4n) {background:var(--d);color:var(--ivory)}
+.answer-letter {display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;min-width:30px;height:30px;}
+.invitation .option:disabled {opacity:1;}
+.invitation .option.faded {opacity:.4;}
+.invitation .option.selected {background:var(--ivory);color:var(--cocoa);transform:scale(1.02);}
+.selected .answer-letter {background:var(--gold-cta);}
+.invitation .option:focus-visible .answer-letter {outline:3px solid currentColor;outline-offset:3px;}
+.invitation .lock-note {font-style:italic;}
+.invitation .success {color:var(--gold-title);}
+.invitation label.check {min-height:44px;align-items:center;}
+.invitation .help-list {padding-left:1.2em;}
+
+.invitation .segments {min-inline-size:0;}
+.invitation .segments input[type=radio] {width:1px;height:1px;min-height:0;padding:0;margin:0;inset:0;clip-path:inset(50%);}
+.invitation svg defs {color:var(--gold-line);}
+.invitation .guest-info h1 {text-align:center;}
