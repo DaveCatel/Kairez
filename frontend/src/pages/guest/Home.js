@@ -1,15 +1,22 @@
 import { el, div, card, link, Page } from '../../components/ui.js';
 import { floral, isMenu } from '../../components/Invitation.js';
-import { api } from '../../services/api.js';
-const tiles = [['/play', 'The Royal Arena', 'Compete with your table', 'royal-arena'], ['/vote', 'Two Hearts, One Mind', 'Predict the couple’s answers', 'two-hearts'], ['/blessings', 'Royal Blessing Wall', 'Share a prayer or message', 'blessing'], ['/fortune', 'Royal Fortune Wheel', 'Follow the live draw on the LED', 'fortune'], ['/story', 'A Story Written by Grace', 'Enjoy the premiere on the LED', 'story'], ['/photos', 'Royal Portrait Challenge', 'Capture joyful memories', 'portrait'], ['/mosaic', 'One Love, Many Faces', 'Contribute to our portrait', 'faces'], ['/leaderboard', 'Leaderboard', 'See published team scores', 'trophy']];
+import photo01 from '../../assets/led/01.jpeg';
+import photo02 from '../../assets/led/02.jpeg';
+import photo03 from '../../assets/led/03.jpeg';
+import photo05 from '../../assets/led/05.jpeg';
+import photo06 from '../../assets/led/06.jpeg';
 
-const photos = {
-    games: Object.fromEntries(tiles.map(([, , , seed]) => [seed, 'https://picsum.photos/seed/' + seed + '/400/300']))
-};
-function photograph(url, props = {}) {
-    return el('img', { key: url, src: url, alt: '', loading: 'lazy',
-        onError: event => { event.currentTarget.hidden = true; }, ...props });
-}
+const tiles = [
+    ['/play', 'The Royal Arena', 'Compete with your table', photo01, '44%'],
+    ['/vote', 'Two Hearts, One Mind', 'Predict the couple’s answers', photo03, '15%'],
+    ['/blessings', 'Royal Blessing Wall', 'Share a prayer or message', photo06, '39%'],
+    ['/fortune', 'Royal Fortune Wheel', 'Follow the live draw on the LED', photo05, '31%'],
+    ['/story', 'A Story Written by Grace', 'Enjoy the premiere on the LED', photo02, '45%'],
+    ['/photos', 'Royal Portrait Challenge', 'Capture joyful memories', photo06, '35%'],
+    ['/mosaic', 'One Love, Many Faces', 'Contribute to our portrait', photo01, '50%'],
+    ['/leaderboard', 'Leaderboard', 'See published team scores', photo05, '38%']
+];
+
 export class Home extends Page {
     componentDidMount() {
         super.componentDidMount();
@@ -20,11 +27,11 @@ export class Home extends Page {
         if (isMenu()) return this.wrap(
             div('eyebrow', this.state.data?.team?.label || 'The Royal Reception'),
             el('h1', null, 'Choose a Game'), floral('divider', 'divider'),
-            div('games-grid', tiles.map(([url, title, description, seed], index) =>
+            div('games-grid', tiles.map(([url, title, description, photo, position], index) =>
                 link(url, [
-                    div('tile-photo', photograph(photos.games[seed])),
-                    div('tile-copy', el('span', {className:'tile-number'}, String(index + 1).padStart(2, '0')),
-                        el('h2', null, title), el('p', null, description), floral('corner', 'sprig'))
+                    div('tile-photo', el('img', { src: photo, alt: '', loading: 'lazy', style: { objectPosition: 'center ' + position } })),
+                    div('tile-copy',
+                        el('h2', null, el('span', {className:'tile-number'}, String(index + 1).padStart(2, '0')), '\u00a0', title), el('p', null, description), floral('corner', 'sprig'))
                 ], { key: url, className: 'game-card' }))),
             el('p', {className:'menu-note'}, 'No installation needed. Participation is voluntary.'));
         const welcome = b.welcome_message === 'Welcome to the celebration. Join your table, share a blessing and help create a lasting memory.'

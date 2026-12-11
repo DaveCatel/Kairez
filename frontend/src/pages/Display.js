@@ -83,6 +83,11 @@ export class Display extends Page {
     else if (mode === 'mosaic')
         content = el('div', null, div('eyebrow', 'One Love, Many Faces'), s.mosaic ? image(`/api/mosaic/${s.mosaic.id}/image`, { className: 'mosaic-full', alt: 'Wedding mosaic' }) : el('h1', null, 'Our collective portrait is taking shape'), h(Progress, { s, b }));
     else
-        content = el('h1', { className: 'led-wordmark' }, 'KAREZ');
+        content = el('section', { className: 'led-join' },
+            el('h1', { className: 'led-wordmark' }, 'KAREZ'),
+            el('div', { className: 'led-greeting' }, 'Welcome to our Royal Reception'),
+            el('a', { href: 'https://karez-q71j.onrender.com/' },
+                el('span', { className: 'led-qr', role: 'img', 'aria-label': 'KAREZ guest home page QR code' }),
+                el('span', null, 'Scan to take part')));
     return el(React.Fragment || 'div', null, el('main', { className: `display stage-${mode} ${mode === 'blank' ? 'blank' : ''}` }, mode !== 'blank' && h(DisplayBackground), content), el('div', { id: 'stage-tools', className: 'stage-tools', hidden: mode === 'blank' || this.state.hidden }, button('Fullscreen (F)', () => this.fullscreen()), button(`Sound ${this.state.sound ? 'on' : 'off'} (M)`, () => this.toggleSound()), button('Hide (H)', () => this.setState({ hidden: true }))), (this.state.error || Date.now() - this.state.last > 5000) && mode !== 'blank' && div('stage-connection', 'Signal interrupted · waiting for event server')); }
 }
