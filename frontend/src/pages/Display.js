@@ -2,6 +2,63 @@ import React from 'react';
 import { h, el, div, button, image, demo, Backdrop, Progress, Page } from '../components/ui.js';
 import { Question } from '../components/Question.js';
 import { api } from '../services/api.js';
+const welcomePlaceholders = ['rings', 'hands'];
+
+function welcomeSlides(photoIds) {
+    return ['couple', ...(photoIds.length ? photoIds : welcomePlaceholders)];
+}
+
+class WelcomeScreen extends React.Component {
+    state = { photos: [], current: 'couple', previous: null };
+    componentDidMount() {
+        this.active = true;
+        this.refreshPhotos();
+        this.refreshTimer = setInterval(() => this.refreshPhotos(), 15000);
+        this.slideTimer = setInterval(() => this.setState(({ photos, current }) => {
+            const slides = welcomeSlides(photos);
+            return { previous: current, current: slides[(slides.indexOf(current) + 1) % slides.length] };
+        }), 10000);
+    }
+    componentWillUnmount() {
+        this.active = false;
+        clearInterval(this.refreshTimer);
+        clearInterval(this.slideTimer);
+    }
+    async refreshPhotos() {
+        if (this.fetching) return;
+        this.fetching = true;
+        try {
+            const rows = await api('/api/photos/public');
+            if (this.active) {
+                const photos = rows.map(row => row.id);
+                const slides = welcomeSlides(photos);
+                this.setState(({ current, previous }) => ({
+                    photos, current: slides.includes(current) ? current : 'couple',
+                    previous: slides.includes(previous) ? previous : null
+                }));
+            }
+        } catch {
+            // The screen can continue its rotation during a connection interruption.
+        } finally { this.fetching = false; }
+    }
+    renderSlide(id, current) {
+        const b = this.props.b;
+        const url = typeof id === 'number' ? '/api/photos/' + id + '/image'
+            : id === 'couple' && b.background_revision ? '/api/wedding/background?v=' + b.background_revision : null;
+        const type = typeof id === 'number' ? 'upload' : id;
+        return el('div', {
+            key: id, className: 'led-slide led-' + type + (current ? ' is-current' : ''),
+            'aria-hidden': true, style: url ? { '--led-image': 'url("' + url + '")' } : undefined
+        });
+    }
+    render() {
+        const { previous, current } = this.state;
+        return el('section', { className: 'led-welcome' },
+            previous != null && this.renderSlide(previous, false),
+            this.renderSlide(current, true), el('h1', null, 'KAREZ'));
+    }
+}
+
 export class Display extends Page {
     constructor(p) { super(p); this.state = { ...this.state, last: 0, offset: 0, extras: [], hidden: false, sound: false }; this.cue = ''; }
     componentDidMount() { super.componentDidMount(); this.startPoll(() => this.reload(), 900); this.clock = setInterval(() => this.safe({ tick: Date.now() }), 500); this.keys = e => { if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))
@@ -66,5 +123,7 @@ export class Display extends Page {
     else if (mode === 'mosaic')
         content = el('div', null, div('eyebrow', 'One Love, Many Faces'), s.mosaic ? image(`/api/mosaic/${s.mosaic.id}/image`, { className: 'mosaic-full', alt: 'Wedding mosaic' }) : el('h1', null, 'Our collective portrait is taking shape'), h(Progress, { s, b }));
     else
-        content = el('div', null, div('crest', '♕'), div('eyebrow', b.subtitle), el('h1', { className: 'display-wordmark' }, b.name), el('h2', null, `${b.couple_first} & ${b.couple_second}`), el('p', { className: 'quote' }, b.theme), div('eyebrow', b.date_display)); return el(React.Fragment || 'div', null, mode !== 'blank' && h(Backdrop, { b }), el('main', { className: `display stage-${mode} ${mode === 'blank' ? 'blank' : ''}` }, mode !== 'blank' && demo(b), content), el('div', { id: 'stage-tools', className: 'stage-tools', hidden: mode === 'blank' || this.state.hidden }, button('Fullscreen (F)', () => this.fullscreen()), button(`Sound ${this.state.sound ? 'on' : 'off'} (M)`, () => this.toggleSound()), button('Hide (H)', () => this.setState({ hidden: true }))), (this.state.error || Date.now() - this.state.last > 5000) && mode !== 'blank' && div('stage-connection', 'Signal interrupted · waiting for event server')); }
+        content = h(WelcomeScreen, { b });
+    const welcome = mode === 'welcome';
+    return el(React.Fragment || 'div', null, mode !== 'blank' && !welcome && h(Backdrop, { b }), el('main', { className: `display stage-${mode} ${mode === 'blank' ? 'blank' : ''}` }, mode !== 'blank' && !welcome && demo(b), content), el('div', { id: 'stage-tools', className: 'stage-tools', hidden: mode === 'blank' || this.state.hidden }, button('Fullscreen (F)', () => this.fullscreen()), button(`Sound ${this.state.sound ? 'on' : 'off'} (M)`, () => this.toggleSound()), button('Hide (H)', () => this.setState({ hidden: true }))), (this.state.error || Date.now() - this.state.last > 5000) && mode !== 'blank' && div('stage-connection', 'Signal interrupted · waiting for event server')); }
 }

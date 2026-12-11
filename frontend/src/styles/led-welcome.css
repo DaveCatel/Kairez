@@ -1,0 +1,19 @@
+/* Wide invitation for the reception screen. Portraits keep their full crop. */
+.stage-welcome.display {padding:0; isolation:isolate;}
+.stage-welcome.display::before {display:none;}
+.led-welcome {position:absolute;inset:0;overflow:hidden;background:#fbf8f1;}
+.led-slide {position:absolute;inset:0;background:#fbf8f1;}
+.led-slide::before,.led-slide::after {content:'';position:absolute;inset:0;background-image:var(--led-image);background-size:cover;background-position:center;background-repeat:no-repeat;}
+.led-slide::before {filter:blur(24px);opacity:.22;transform:scale(1.06);}
+.led-slide::after {left:24%;}
+.led-couple {--led-image:url('../assets/couple-portrait.jpg');}
+.led-rings {--led-image:url('../assets/led-rings.jpg');}
+.led-hands {--led-image:url('../assets/led-hands.jpg');}
+.led-couple::after,.led-upload::after {background-size:contain;}
+.led-slide.is-current {animation:led-photo-in 1.4s ease-out both;}
+@keyframes led-photo-in {from {opacity:0;} to {opacity:1;}}
+.led-welcome::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fbf8f1 3%,rgba(251,248,241,.97) 21%,rgba(251,248,241,.72) 34%,transparent 54%);}
+.stage-welcome .led-welcome h1 {position:absolute;z-index:1;left:6vw;top:50%;margin:0;transform:translateY(-50%);font:400 clamp(54px,8vw,180px)/1.15 'Pinyon Script','Edwardian Script IT',Georgia,serif;color:#805a20;text-shadow:0 1px 2px #fbf8f1;}
+.stage-welcome + .stage-tools {opacity:0;}
+.stage-welcome + .stage-tools:hover,.stage-welcome + .stage-tools:focus-within {opacity:1;}
+@media (prefers-reduced-motion:reduce) {.led-slide.is-current {animation:none;}}
