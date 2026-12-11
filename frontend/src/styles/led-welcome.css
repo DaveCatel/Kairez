@@ -1,19 +1,40 @@
-/* Wide invitation for the reception screen. Portraits keep their full crop. */
-.stage-welcome.display {padding:0; isolation:isolate;}
-.stage-welcome.display::before {display:none;}
-.led-welcome {position:absolute;inset:0;overflow:hidden;background:#fbf8f1;}
-.led-slide {position:absolute;inset:0;background:#fbf8f1;}
-.led-slide::before,.led-slide::after {content:'';position:absolute;inset:0;background-image:var(--led-image);background-size:cover;background-position:center;background-repeat:no-repeat;}
-.led-slide::before {filter:blur(24px);opacity:.22;transform:scale(1.06);}
-.led-slide::after {left:24%;}
-.led-couple {--led-image:url('../assets/couple-portrait.jpg');}
-.led-rings {--led-image:url('../assets/led-rings.jpg');}
-.led-hands {--led-image:url('../assets/led-hands.jpg');}
-.led-couple::after,.led-upload::after {background-size:contain;}
-.led-slide.is-current {animation:led-photo-in 1.4s ease-out both;}
-@keyframes led-photo-in {from {opacity:0;} to {opacity:1;}}
-.led-welcome::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fbf8f1 3%,rgba(251,248,241,.97) 21%,rgba(251,248,241,.72) 34%,transparent 54%);}
-.stage-welcome .led-welcome h1 {position:absolute;z-index:1;left:6vw;top:50%;margin:0;transform:translateY(-50%);font:400 clamp(54px,8vw,180px)/1.15 'Pinyon Script','Edwardian Script IT',Georgia,serif;color:#805a20;text-shadow:0 1px 2px #fbf8f1;}
+/* Keep the portrait on the right while the programme uses the left of the LED. */
+.display:not(.blank) {
+  --sand:#E8DCC7; --ochre:#C08E3A; --ink:#392b20;
+  --portrait-space:clamp(22vw,36vh,34vw);
+  isolation:isolate; padding:3vh calc(var(--portrait-space) + 2vw) 3vh 3vw;
+}
+.display:not(.blank)::before {display:none;}
+.display .led-background {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--sand);}
+.led-portrait {position:absolute;inset:0;opacity:0;transition:opacity .45s ease;background:var(--sand);}
+.led-portrait.is-current {opacity:1;}
+.led-portrait::before,.led-portrait::after {
+  content:'';position:absolute;inset:0;background-image:var(--portrait);background-repeat:no-repeat;
+}
+.led-portrait::before {background-size:cover;background-position:center 38%;filter:blur(18px);transform:scale(1.06);}
+.led-portrait::after {background-size:contain;background-position:right center;}
+.led-background::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(38,30,22,.94),rgba(38,30,22,.87) 53%,rgba(38,30,22,.77) calc(100% - var(--portrait-space)),transparent calc(104% - var(--portrait-space)));
+}
+.stage-welcome .led-background::after {
+  background:linear-gradient(90deg,var(--sand) 0%,rgba(232,220,199,.94) 25%,rgba(232,220,199,.63) 48%,transparent 72%);
+}
+.led-background::before {
+  content:'';position:absolute;inset:0;z-index:1;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.display .led-wordmark {align-self:flex-start;margin-left:5vw;font:400 clamp(54px,9vw,180px)/1.1 'Baskerville','Palatino Linotype',Georgia,serif;color:var(--ink);text-shadow:none;}
+.led-wordmark::after {content:'';display:block;width:1em;height:3px;background:var(--ochre);margin:.16em auto 0;}
+.display .stage-question,.display .stage-answers,.display .ranks,.display .result {max-width:100%;}
+.display .stage-choice {border-radius:16px;}
+.display .screen-message,.display .quote {max-width:100%;text-wrap:balance;}
+.display .mosaic-full,.display video,.display .preview {max-width:100%;}
 .stage-welcome + .stage-tools {opacity:0;}
 .stage-welcome + .stage-tools:hover,.stage-welcome + .stage-tools:focus-within {opacity:1;}
-@media (prefers-reduced-motion:reduce) {.led-slide.is-current {animation:none;}}
+@media (prefers-reduced-motion:reduce) {.led-portrait {transition:none;}}
+.led-portrait.photo-06 {--portrait:url('../assets/led/06.jpeg');}
+.led-portrait.photo-05 {--portrait:url('../assets/led/05.jpeg');}
+.led-portrait.photo-03 {--portrait:url('../assets/led/03.jpeg');}
+.led-portrait.photo-02 {--portrait:url('../assets/led/02.jpeg');}
+.led-portrait.photo-01 {--portrait:url('../assets/led/01.jpeg');}
