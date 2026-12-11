@@ -1,0 +1,345 @@
+[
+  {
+    "kind": "quiz",
+    "round": "Scripture Masters",
+    "prompt": "According to 1 Corinthians 13:13, which is the greatest?",
+    "choices": [
+      "Faith",
+      "Hope",
+      "Love",
+      "Wisdom"
+    ],
+    "correct": 2
+  },
+  {
+    "kind": "quiz",
+    "round": "Scripture Masters",
+    "prompt": "According to Ecclesiastes 4:12, what is not quickly broken?",
+    "choices": [
+      "A golden chain",
+      "A threefold cord",
+      "A wooden staff",
+      "A covenant stone"
+    ],
+    "correct": 1
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "Four sisters each have the same one brother. How many children are there?",
+    "choices": [
+      "4",
+      "5",
+      "8",
+      "9"
+    ],
+    "correct": 1
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to plan a romantic surprise?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ]
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who takes more photographs?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ]
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to start dancing unexpectedly?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ]
+  },
+  {
+    "kind": "quiz",
+    "round": "Scripture Masters",
+    "prompt": "In John 2, where did Jesus turn water into wine?",
+    "choices": [
+      "Cana",
+      "Bethlehem",
+      "Jericho",
+      "Nazareth"
+    ],
+    "correct": 0,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Scripture Masters",
+    "prompt": "Who married Ruth?",
+    "choices": [
+      "David",
+      "Boaz",
+      "Samuel",
+      "Solomon"
+    ],
+    "correct": 1,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Scripture Masters",
+    "prompt": "Which book contains the phrase “Love is patient, love is kind”?",
+    "choices": [
+      "Romans",
+      "Genesis",
+      "1 Corinthians",
+      "James"
+    ],
+    "correct": 2,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Scripture Masters",
+    "prompt": "Who was Isaac’s wife?",
+    "choices": [
+      "Rachel",
+      "Leah",
+      "Sarah",
+      "Rebekah"
+    ],
+    "correct": 3,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "What has keys but cannot open a lock?",
+    "choices": [
+      "A piano",
+      "A candle",
+      "A clock",
+      "A cup"
+    ],
+    "correct": 0,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "How many months have at least 28 days?",
+    "choices": [
+      "1",
+      "2",
+      "6",
+      "12"
+    ],
+    "correct": 3,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "What comes next: 2, 4, 8, 16, ...?",
+    "choices": [
+      "20",
+      "24",
+      "32",
+      "36"
+    ],
+    "correct": 2,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "A dozen roses are shared equally among 3 people. How many per person?",
+    "choices": [
+      "3",
+      "4",
+      "6",
+      "9"
+    ],
+    "correct": 1,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Celebration Round",
+    "prompt": "Which shape has no straight sides?",
+    "choices": [
+      "Triangle",
+      "Square",
+      "Circle",
+      "Rectangle"
+    ],
+    "correct": 2,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Celebration Round",
+    "prompt": "What is the traditional term for a 25th anniversary?",
+    "choices": [
+      "Golden",
+      "Silver",
+      "Diamond",
+      "Ruby"
+    ],
+    "correct": 1,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Celebration Round",
+    "prompt": "How many minutes are in two and a half hours?",
+    "choices": [
+      "120",
+      "130",
+      "150",
+      "180"
+    ],
+    "correct": 2,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "Which number is the odd one out: 6, 12, 15, 18?",
+    "choices": [
+      "6",
+      "12",
+      "15",
+      "18"
+    ],
+    "correct": 2,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Battle of Minds",
+    "prompt": "What is half of 100 plus 25? (Calculate half of 100 first.)",
+    "choices": [
+      "50",
+      "75",
+      "100",
+      "125"
+    ],
+    "correct": 1,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Celebration Round",
+    "prompt": "Which instrument normally has six strings?",
+    "choices": [
+      "Trumpet",
+      "Flute",
+      "Guitar",
+      "Drum"
+    ],
+    "correct": 2,
+    "points": 100,
+    "duration": 25
+  },
+  {
+    "kind": "quiz",
+    "round": "Grand Finale",
+    "prompt": "How many seconds are in five minutes?",
+    "choices": [
+      "60",
+      "120",
+      "240",
+      "300"
+    ],
+    "correct": 3,
+    "points": 200,
+    "duration": 25
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to initiate family devotion?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to plan a family outing?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who laughs more often?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to write a thoughtful note?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to choose the music on a journey?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to remember an anniversary?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  },
+  {
+    "kind": "poll",
+    "round": "Two Hearts, One Mind",
+    "prompt": "Who is more likely to suggest a new adventure?",
+    "choices": [
+      "Kairos",
+      "Pharez"
+    ],
+    "duration": 20
+  }
+]

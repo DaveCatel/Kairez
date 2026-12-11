@@ -1,0 +1,48 @@
+/* KAIREZ v0.5 — invitation-inspired tokens. Original invitation CSS was not available.
+   Replace these tokens with the designer's verified palette; no CDN dependencies. */
+:root {
+  --bg:#15100e; --surface:#281e18; --gold:#e6bf64; --ivory:#fff5df;
+  --muted:#d7c7aa; --line:#806238; --green:#a6e6b8; --red:#ffc0b6;
+  --royal-bronze:#a87625; --royal-champagne:#f6e2b0; --royal-ink:#1e150b;
+  --royal-panel:rgba(40,30,24,.92); --royal-panel-deep:#211812;
+  --royal-shade:rgba(21,16,14,.78); --royal-border:rgba(230,191,100,.32);
+  --royal-serif:Georgia,'Times New Roman',serif;
+}
+body{background:var(--bg);color:var(--ivory)}
+.wedding-backdrop{background:var(--bg)}
+.wedding-shade{background:linear-gradient(180deg,rgba(21,16,14,.08),rgba(21,16,14,.36) 47%,var(--royal-shade))}
+.wedding-frame{border-color:var(--royal-border);inset:12px}
+.wedding-frame:after{content:'';position:absolute;inset:5px;border:1px solid var(--royal-border);opacity:.45}
+.nav{border-color:var(--royal-border);gap:12px}.nav a{color:var(--royal-champagne)}
+.nav a[aria-current=page]{color:var(--ivory);text-decoration:underline;text-underline-offset:5px}
+.brand,h1,h2,.theme-line,.crest{font-family:var(--royal-serif)}
+.hero{padding:clamp(28px,7vw,70px) 14px 32px;border-color:var(--royal-border)}
+.hero .crest{font-size:42px}.hero h1{font-size:clamp(2.8rem,9vw,5.5rem);letter-spacing:.15em;text-shadow:0 3px 30px #0009}
+.hero h2{color:var(--royal-champagne);font-size:clamp(1.7rem,5vw,2.65rem);margin-bottom:10px}
+.hero .theme-line{color:var(--ivory);font-size:clamp(1.15rem,3vw,1.6rem);font-style:italic}.hero .welcome-copy{max-width:56ch;margin:18px auto 0}
+.date-pill{border-color:var(--royal-border);color:var(--royal-champagne);background:var(--royal-panel-deep)}
+.card,.tile,.show-monitor,.show-emergency{background:var(--royal-panel);border-color:var(--royal-border);box-shadow:0 8px 24px #0002;border-radius:10px}
+.tile{min-height:146px;padding:20px;overflow:hidden}.tile .num{color:var(--gold)}.tile h3{font-family:var(--royal-serif);font-size:1.24rem;line-height:1.25;max-width:90%;margin-top:14px}
+.tile:after{color:var(--royal-bronze);opacity:.45}.tile:hover{border-color:var(--gold)}
+button,.button{background:linear-gradient(120deg,var(--royal-champagne),var(--gold));color:var(--royal-ink);border-color:var(--gold);border-radius:6px}
+button.secondary,.button.secondary{color:var(--royal-champagne);border-color:var(--line);background:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--royal-champagne);outline-offset:3px}
+input:not([type=checkbox]),select,textarea,.cue-preview{background:var(--royal-panel-deep);border-color:var(--line);color:var(--ivory)}
+.notice,.status-note{background:var(--royal-panel-deep);border-color:var(--line);color:var(--ivory)}
+.notice.show-offline,.stage-connection{background:#4a2420;border-color:#ffc0b6;color:#fff5df}
+.show-online{background:#1c3527;color:#c9f5d5;border-color:#7fb58c}.show-emergency .danger{background:#643131;color:#ffe4df;border-color:#ad7771}
+.status{background:#223a2b;color:var(--green)}.option{background:var(--royal-panel-deep);border-color:var(--line);color:var(--ivory)}.option.selected{background:#58401c}.option.correct{background:#244b34;color:#fff}
+.timer-track,.bar{background:#493b2c}.timer-track span,.bar span{background:linear-gradient(90deg,var(--royal-bronze),var(--royal-champagne))}
+.stage-choice,.stage-choice:nth-child(n){background:linear-gradient(120deg,#4a331b,#281e18);border-color:var(--royal-border);color:var(--ivory)}.stage-choice.right{background:#224731;border-color:#a6e6b8}.stage-choice.wrong{opacity:.8}.stage-letter{color:var(--royal-champagne)}
+.stage-result-text{color:var(--royal-champagne)}.stage-choice .stage-vote-fill{background:#e6bf6438}.stage-choice.right .stage-vote-fill{background:#a6e6b840}
+.podium{background:var(--royal-panel);border-color:var(--royal-border)}.podium-1{background:linear-gradient(145deg,#61451e,#2a1d11);border-color:var(--gold)}
+.display:before{border-color:var(--royal-border)}.display.blank:before{display:none}.display.blank{background:#000!important}.display .display-wordmark{letter-spacing:.15em;color:var(--gold)}
+.display .stage-question h1{overflow-wrap:anywhere}.display .stage-choice-text{overflow-wrap:anywhere}.display .stage-qhead{padding-right:0}.display .stage-question{max-height:86vh}.display .stage-qfoot{flex-wrap:wrap}.display .stage-qfoot .timer-track{min-width:60px}
+.screen-message{color:var(--ivory);font-size:clamp(22px,3.7vw,72px)}.photo-theme-preview{border-color:var(--royal-border);background:var(--bg)}.photo-theme-preview:after{color:var(--royal-champagne)}
+.guide-strip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--royal-border);border-radius:8px;padding:14px 16px;margin:0 0 18px;background:var(--royal-panel)}.guide-strip p{margin:0}.guide-strip a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.connection-note{display:flex;gap:8px;align-items:center;margin-bottom:14px;color:var(--muted);font-size:.85rem}.connection-dot{height:9px;width:9px;border-radius:50%;background:var(--green);flex:none}.connection-note.stale{color:var(--red)}.stale .connection-dot{background:var(--red)}
+.moderation-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.moderation-toolbar label{min-width:170px;margin:0}.moderation-toolbar button{margin-bottom:0}.review-status{margin-bottom:10px;color:var(--muted)}
+.help-list li{margin:9px 0}.help-list{padding-left:1.3rem}.guest .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guest .grid .tile{min-width:0}.staff-shell .nav{position:relative}
+@media(max-width:500px){.wedding-frame{inset:5px}.wedding-frame:after{inset:3px}.hero{padding:30px 8px 24px}.hero h1{letter-spacing:.1em}.tile{min-height:136px}.tile h3{font-size:1.08rem}.guest .grid{gap:10px}.guest .grid .tile{padding:13px}.stage-tools{right:6px}.guide-strip{padding:12px}}
+@media(max-width:340px){.guest .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

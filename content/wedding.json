@@ -1,0 +1,15 @@
+{
+  "name": "KAIREZ",
+  "couple_first": "Kairos",
+  "couple_second": "Pharez",
+  "subtitle": "The Royal Wedding Experience",
+  "theme": "Opportune Breakforth Time",
+  "tagline": "Two Hearts. One Covenant. One Throne. One Legacy.",
+  "date": "12 December 2026",
+  "date_display": "12 · 12 · 2026",
+  "demo": true,
+  "photo_goal": 300,
+  "welcome_message": "Welcome to the celebration. Join your table, share a blessing and help create a lasting memory.",
+  "background_opacity": 18,
+  "background_position": "center center"
+}

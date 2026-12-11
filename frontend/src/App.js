@@ -51,7 +51,7 @@ export default class App extends React.Component {
     componentDidCatch(error) { this.setState({ error: error.message }); }
     setBrand = b => { document.title = `${b.name} — ${b.subtitle}`; this.setState({ b }); };
     notify = notice => { this.setState({ notice }); clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ notice: '' }), 4500); };
-    render() { const { b, role, ready, error, notice } = this.state, Component = routes[this.path]; if (error)
-        return div('shell', el('h1', null, 'KAREZ'), div('notice', error), el('a', { href: '/admin/login' }, 'Staff sign-in'), el('p', null, el('a', { href: '/' }, 'Return home')), el('button', {onClick:()=>location.reload()}, 'Retry connection')); if (!ready)
-        return div('shell', el('p', null, 'Loading KAREZ…')); return el(React.Fragment || 'div', null, Component ? h(Component, { b, role, path: this.path, notify: this.notify, setBrand: this.setBrand }) : h(Shell, { b, role, notify: this.notify }, el('h1', null, 'Page not found')), notice && el('div', { className: 'status-note', role: 'status', 'aria-live': 'polite' }, notice)); }
+    render() { const { b, role, ready, error, notice } = this.state, Component = routes[this.path]; const startClass = this.path.startsWith('/admin') || this.path === '/display' ? 'shell' : 'shell guest-start'; if (error)
+        return div(startClass, el('h1', null, 'KAREZ'), div('notice', error), el('a', { href: '/admin/login' }, 'Staff sign-in'), el('p', null, el('a', { href: '/' }, 'Return home')), el('button', {onClick:()=>location.reload()}, 'Retry connection')); if (!ready)
+        return el('main', { className: 'page-skeleton', role: 'status', 'aria-label': 'Loading page', 'aria-busy': true }); return el(React.Fragment || 'div', null, Component ? h(Component, { b, role, path: this.path, notify: this.notify, setBrand: this.setBrand }) : h(Shell, { b, role, notify: this.notify }, el('h1', null, 'Page not found')), notice && el('div', { className: 'status-note', role: 'status', 'aria-live': 'polite' }, notice)); }
 }

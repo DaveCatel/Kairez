@@ -4,7 +4,6 @@ import { api } from '../../services/api.js';
 const tiles = [['/play', 'The Royal Arena', 'Compete with your table', 'royal-arena'], ['/vote', 'Two Hearts, One Mind', 'Predict the couple’s answers', 'two-hearts'], ['/blessings', 'Royal Blessing Wall', 'Share a prayer or message', 'blessing'], ['/fortune', 'Royal Fortune Wheel', 'Follow the live draw on the LED', 'fortune'], ['/story', 'A Story Written by Grace', 'Enjoy the premiere on the LED', 'story'], ['/photos', 'Royal Portrait Challenge', 'Capture joyful memories', 'portrait'], ['/mosaic', 'One Love, Many Faces', 'Contribute to our portrait', 'faces'], ['/leaderboard', 'Leaderboard', 'See published team scores', 'trophy']];
 
 const photos = {
-    couple: 'https://picsum.photos/seed/wedding-couple/500/660',
     games: Object.fromEntries(tiles.map(([, , , seed]) => [seed, 'https://picsum.photos/seed/' + seed + '/400/300']))
 };
 function photograph(url, props = {}) {
@@ -28,12 +27,10 @@ export class Home extends Page {
                         el('h2', null, title), el('p', null, description), floral('corner', 'sprig'))
                 ], { key: url, className: 'game-card' }))),
             el('p', {className:'menu-note'}, 'No installation needed. Participation is voluntary.'));
-        const portrait = b.background_revision ? '/api/wedding/background?v=' + b.background_revision : photos.couple;
         const welcome = b.welcome_message === 'Welcome to the celebration. Join your table, share a blessing and help create a lasting memory.'
             ? 'Welcome to the Royal Reception. Take your seat, take out your phone, and join the games.' : b.welcome_message;
         return this.wrap(el('section', {className:'invitation-front'},
             div('eyebrow proclamation', 'By Divine Decree & Royal Proclamation'),
-            div('arch', div('portrait', el('span', null, 'Photo of the couple'), photograph(portrait, {style:{objectPosition:b.background_position}}))),
             el('h1', null, b.couple_first + ' & ' + b.couple_second),
             div('date-line', b.date_display + ' · Buea'),
             el('p', {className:'welcome'}, welcome),

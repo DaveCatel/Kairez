@@ -35,7 +35,7 @@ export function Frame({ full }) {
         ...(full ? ['top','bottom','left','right'].map((side, i) => svg('svg', { key: side, className: 'edge ' + side },
             svg('rect', { width: '100%', height: '100%', fill: 'url(#vine-' + (i < 2 ? 'x' : 'y') + ')' }))) : []));
 }
-export function GuestShell({ b, path, children }) {
+export function GuestShell({ path, children }) {
     const home = path === '/';
     const landing = home && !isMenu();
     return h('main', { className: 'invitation' + (landing ? ' landing' : '') },
@@ -43,6 +43,6 @@ export function GuestShell({ b, path, children }) {
         h('div', { className: 'invitation-content' },
             !landing && h('nav', { className: 'guest-nav' }, h('a', { href: home || path === '/blessings' ? '/' : '/?view=games' },
                 home || path === '/blessings' ? '‹  Reception' : '‹  Games'), h('a', { href: '/help' }, 'Guest guide')),
-            children, b.demo && h('footer', null, 'Rehearsal · Sample content')));
+            children));
 }
 export function isMenu() { return new URLSearchParams(location.search).get('view') === 'games'; }
